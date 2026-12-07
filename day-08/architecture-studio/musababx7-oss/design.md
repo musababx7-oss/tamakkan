@@ -94,6 +94,7 @@ flowchart TB
 |---|---|---|
 | Server | Libyan Spider VPS Araneae Native (2 vCPU, 4 GB RAM, 40 GB SSD), Tripoli | ID numbers and photos stay in Libya. 4 GB holds PostgreSQL, the platform and the worker together |
 | Containers | Docker Compose: `caddy`, `web`, `worker`, `postgres` | One file starts everything; the same file runs on a laptop for development |
+| Package manager | pnpm, pinned in `package.json` (`packageManager`) and enabled with Corepack | Faster installs, and a package that is not listed in `package.json` cannot be imported by mistake. Workspaces let a future mobile app share the API types in the same repository |
 | HTTPS | Caddy | Gets and renews the certificate for `360space.ly` by itself |
 | Platform | Next.js (React, TypeScript) | One codebase for the subscriber, reception and manager pages. Widely known, so the next developer finds help easily |
 | API | Hono + Zod inside the Next.js project, under `/api/v1`, with an OpenAPI document | The pages call the same API a future mobile app would call. Zod checks every input |
